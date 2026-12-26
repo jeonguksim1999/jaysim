@@ -4,36 +4,282 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recruit Flow</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            text-align: center;
-            padding: 100px 20px;
-            color: #1e293b;
-        }
-        h1 {
-            color: #2563eb;
-            font-size: 42px;
-        }
-        p {
-            color: #64748b;
-        }
-        .status {
-            display: inline-block;
-            background: #dcfce7;
-            color: #166534;
-            padding: 12px 24px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-    </style>
+    <meta name="color-scheme" content="light">
+    <title>Recruit Flow | HR Workspace</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="app.js" defer></script>
 </head>
+
 <body>
-    <h1>Recruit Flow</h1>
-    <p>HR Recruitment & Onboarding Management</p>
-    <p>채용 업무 효율화 및 자동화 프로젝트</p>
-    <div class="status">Development Environment Ready</div>
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">
+                    <i data-lucide="workflow"></i>
+                </div>
+                <span>Recruit Flow</span>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <button class="nav-item active" data-page="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </button>
+
+                <button class="nav-item" data-page="recruitment">
+                    <i data-lucide="briefcase-business"></i>
+                    <span>Recruitment</span>
+                </button>
+
+                <button class="nav-item" data-page="candidates">
+                    <i data-lucide="users"></i>
+                    <span>Candidates</span>
+                </button>
+
+                <button class="nav-item" data-page="interviews">
+                    <i data-lucide="messages-square"></i>
+                    <span>Interviews</span>
+                </button>
+
+                <button class="nav-item" data-page="onboarding">
+                    <i data-lucide="user-round-plus"></i>
+                    <span>Onboarding</span>
+                </button>
+
+                <button class="nav-item" data-page="calendar">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Calendar</span>
+                </button>
+
+                <button class="nav-item" data-page="documents">
+                    <i data-lucide="folder-open"></i>
+                    <span>Documents</span>
+                </button>
+
+                <button class="nav-item" data-page="reports">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Reports</span>
+                </button>
+
+                <button class="nav-item" data-page="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="avatar">HR</div>
+                <div class="workspace-info">
+                    <strong>HR Workspace</strong>
+                    <small>Version 0.2.0</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-layout">
+
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <button id="menu-toggle" class="menu-toggle" aria-label="메뉴 열기">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong id="current-page">Overview</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="current-date"></span>
+                    <div class="avatar">HR</div>
+                </div>
+            </header>
+
+            <main class="main-content" id="main-content">
+
+                <section class="page active" id="page-overview">
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Overview</h1>
+                            <p>Manage your daily recruitment workflow.</p>
+                        </div>
+                        <span class="demo-label">Demo Workspace</span>
+                    </div>
+
+                    <!-- Daily Tasks -->
+                    <section class="card daily-tasks">
+
+                        <div class="section-heading">
+                            <h2>Daily Tasks</h2>
+                            <span id="daily-progress">0 / 2 완료</span>
+                        </div>
+
+                        <div class="daily-task-list">
+
+                            <label class="daily-task">
+                                <span class="jobkorea">JOBKOREA</span>
+                                <span>신규 지원자 확인</span>
+                                <input type="checkbox" id="task-jobkorea">
+                            </label>
+
+                            <label class="daily-task">
+                                <span class="saramin">saramin</span>
+                                <span>신규 지원자 확인</span>
+                                <input type="checkbox" id="task-saramin">
+                            </label>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Action Center -->
+                    <section class="dashboard-section">
+
+                        <div class="section-heading">
+                            <h2>Action Center</h2>
+                        </div>
+
+                        <div class="action-grid">
+
+                            <button class="card action-card" data-target="candidates" data-filter="pending-send">
+                                <div class="action-icon">
+                                    <i data-lucide="send"></i>
+                                </div>
+                                <div class="action-info">
+                                    <span>이력서 전달 대기</span>
+                                    <strong id="count-pending-send">4</strong>
+                                </div>
+                                <i class="action-arrow" data-lucide="chevron-right"></i>
+                            </button>
+
+                            <button class="card action-card" data-target="candidates" data-filter="pending-review">
+                                <div class="action-icon">
+                                    <i data-lucide="clock-3"></i>
+                                </div>
+                                <div class="action-info">
+                                    <span>부서 회신 대기</span>
+                                    <strong id="count-pending-review">6</strong>
+                                </div>
+                                <i class="action-arrow" data-lucide="chevron-right"></i>
+                            </button>
+
+                            <button class="card action-card" data-target="interviews" data-filter="pending-schedule">
+                                <div class="action-icon">
+                                    <i data-lucide="calendar-clock"></i>
+                                </div>
+                                <div class="action-info">
+                                    <span>면접 조율 대기</span>
+                                    <strong id="count-pending-schedule">2</strong>
+                                </div>
+                                <i class="action-arrow" data-lucide="chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Schedule and Preparation -->
+                    <div class="dashboard-grid">
+
+                        <section class="card dashboard-card">
+                            <div class="section-heading">
+                                <h2>Today's Interviews</h2>
+                                <button class="text-button" data-target="interviews">View all</button>
+                            </div>
+                            <div id="today-interviews" class="schedule-list"></div>
+                        </section>
+
+                        <section class="card dashboard-card">
+                            <div class="section-heading">
+                                <h2>This Week's New Hires</h2>
+                                <button class="text-button" data-target="onboarding">View all</button>
+                            </div>
+                            <div id="weekly-hires" class="schedule-list"></div>
+                        </section>
+
+                        <section class="card dashboard-card">
+                            <div class="section-heading">
+                                <h2>Upcoming New Hires</h2>
+                                <button class="text-button" data-target="onboarding">View all</button>
+                            </div>
+                            <div id="upcoming-hires" class="schedule-list"></div>
+                        </section>
+
+                        <section class="card dashboard-card">
+                            <div class="section-heading">
+                                <h2>Tomorrow's Preparation</h2>
+                            </div>
+                            <div id="tomorrow-preparation" class="schedule-list"></div>
+                        </section>
+
+                    </div>
+
+                    <!-- Recruitment KPIs -->
+                    <section class="dashboard-section">
+
+                        <div class="section-heading">
+                            <h2>Recruitment KPIs</h2>
+                            <span class="muted">Demo Data</span>
+                        </div>
+
+                        <div class="kpi-grid">
+
+                            <div class="card kpi-card">
+                                <span>전체 지원자</span>
+                                <strong id="kpi-candidates">48</strong>
+                            </div>
+
+                            <div class="card kpi-card">
+                                <span>면접 진행</span>
+                                <strong id="kpi-interviews">12</strong>
+                            </div>
+
+                            <div class="card kpi-card">
+                                <span>입사 확정</span>
+                                <strong id="kpi-hires">5</strong>
+                            </div>
+
+                            <div class="card kpi-card">
+                                <span>평균 채용 기간</span>
+                                <strong id="kpi-time-to-hire">18<small>일</small></strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+                <!-- Additional pages will be developed here -->
+                <section class="page" id="page-recruitment" hidden></section>
+                <section class="page" id="page-candidates" hidden></section>
+                <section class="page" id="page-interviews" hidden></section>
+                <section class="page" id="page-onboarding" hidden></section>
+                <section class="page" id="page-calendar" hidden></section>
+                <section class="page" id="page-documents" hidden></section>
+                <section class="page" id="page-reports" hidden></section>
+                <section class="page" id="page-settings" hidden></section>
+
+            </main>
+
+            <footer class="main-footer">
+                Recruit Flow &copy; 2026 · HR Workflow Management
+            </footer>
+
+        </div>
+    </div>
 </body>
 </html>
